@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Video Call App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -32,7 +33,7 @@
 
         h1 {
             text-align: center;
-            color: #667eea;
+            color: #050506;
             margin-bottom: 30px;
             font-size: 2.5em;
         }
@@ -55,12 +56,12 @@
 
         input:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #000000;
         }
 
         button {
             padding: 15px 30px;
-            background: #667eea;
+            background: #020202;
             color: white;
             border: none;
             border-radius: 10px;
@@ -71,7 +72,7 @@
         }
 
         button:hover {
-            background: #5568d3;
+            background: #0b0d14;
             transform: translateY(-2px);
         }
 
@@ -168,7 +169,7 @@
 </head>
 <body>
     <div class="container">
-        <h1>📹 Video Call App</h1>
+        <h1> Video Call App</h1>
         
         <div id="setupSection">
             <div class="setup">
@@ -194,10 +195,10 @@
         </div>
 
         <div class="controls">
-            <button id="toggleVideo" onclick="toggleVideo()">📹 Turn Off Video</button>
-            <button id="toggleAudio" onclick="toggleAudio()">🎤 Mute</button>
-            <button id="switchCamera" onclick="switchCamera()">🔄 Switch Camera</button>
-            <button class="btn-danger" onclick="hangUp()">📞 Hang Up</button>
+            <button id="toggleVideo" onclick="toggleVideo()"><i class="fas fa-video"></i> Turn Off Video</button>
+            <button id="toggleAudio" onclick="toggleAudio()"><i class="fas fa-microphone"></i> Mute</button>
+            <button id="switchCamera" onclick="switchCamera()"><i class="fas fa-sync-alt"></i> Switch Camera</button>
+            <button class="btn-danger" onclick="hangUp()"><i class="fas fa-phone-slash"></i> Hang Up</button>
         </div>
     </div>
 
