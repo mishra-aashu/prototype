@@ -196,6 +196,7 @@
         <div class="controls">
             <button id="toggleVideo" onclick="toggleVideo()">📹 Turn Off Video</button>
             <button id="toggleAudio" onclick="toggleAudio()">🎤 Mute</button>
+            <button id="switchCamera" onclick="switchCamera()">🔄 Switch Camera</button>
             <button class="btn-danger" onclick="hangUp()">📞 Hang Up</button>
         </div>
     </div>
@@ -215,6 +216,7 @@
         let currentRoomId;
         let isInitiator = false;
         let realtimeChannel;
+        let currentFacingMode = 'user';
 
         const configuration = {
             iceServers: [
@@ -237,7 +239,7 @@
         async function init() {
             try {
                 localStream = await navigator.mediaDevices.getUserMedia({
-                    video: true,
+                    video: { facingMode: currentFacingMode },
                     audio: true
                 });
                 document.getElementById('localVideo').srcObject = localStream;
@@ -404,8 +406,31 @@
         function toggleAudio() {
             const audioTrack = localStream.getAudioTracks()[0];
             audioTrack.enabled = !audioTrack.enabled;
-            document.getElementById('toggleAudio').textContent = 
+            document.getElementById('toggleAudio').textContent =
                 audioTrack.enabled ? '🎤 Mute' : '🎤 Unmute';
+        }
+
+        function switchCamera() {
+            currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+            const videoTrack = localStream.getVideoTracks()[0];
+            videoTrack.stop();
+            navigator.mediaDevices.getUserMedia({
+                video: { facingMode: currentFacingMode },
+                audio: false
+            }).then(newStream => {
+                const newVideoTrack = newStream.getVideoTracks()[0];
+                localStream.removeTrack(videoTrack);
+                localStream.addTrack(newVideoTrack);
+                document.getElementById('localVideo').srcObject = localStream;
+                if (peerConnection) {
+                    const sender = peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+                    if (sender) {
+                        sender.replaceTrack(newVideoTrack);
+                    }
+                }
+            }).catch(error => {
+                console.error('Error switching camera:', error);
+            });
         }
 
         async function hangUp() {
